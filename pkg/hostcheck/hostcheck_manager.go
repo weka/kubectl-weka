@@ -598,10 +598,15 @@ func (r *HostCheckModuleRegistry) ValidateWithModules(
 			warningTemplate := module.WarningTemplate()
 			suggestedResolutionTemplate := module.SuggestedResolutionTemplate()
 
+			validationErr := ""
+			if err != nil {
+				validationErr = fmt.Sprintf("Validation error: %v", err)
+			}
+
 			nodeResults[moduleName] = &HostCheckModuleResult{
 				ModuleName:                  moduleName,
 				Status:                      resultStatus,
-				Error:                       fmt.Sprintf("Validation error: %v", err),
+				Error:                       validationErr,
 				Data:                        result.(HostCheckModuleResponse),
 				SuccessTemplate:             successTemplate,
 				WarningTemplate:             warningTemplate,
